@@ -2,6 +2,12 @@
 
 실제 배포 버전은 [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json)을 따른다.
 
+## 1.2.5 - 2026-12-03
+
+### 추가
+
+- VNTG GitHub 조직에 본인이나 외부 사람(협력사 인력 등)의 계정을 신청할 때 읽는 「GitHub 계정 신청」을 더했습니다.
+
 ## 1.2.4 - 2026-11-11
 
 ### 변경

@@ -5,3 +5,4 @@
 - [변경 이력 쓰는 법](changelog-writing.md) — CHANGELOG 항목을 쓰거나 고칠 때 먼저 읽는다. 규칙 9개와 쓰기 전 확인
 - [버전 관리](versioning.md) — 내가 만든 애플리케이션(`terroir.json` 의 `version`)이나 커뮤니티 마켓 플러그인(`plugin.json` 의 `version`)의 번호를 올릴 때 먼저 읽는다. 호환이 깨지면 메이저
 - [떼루아 용어](glossary.md) — 프로젝트 · 애플리케이션 · 워크로드 · DB · PRD · FRD 가 무엇이고 서로 어떻게 이어지는지 묻거나 설명할 때 먼저 읽는다
+- [GitHub 계정 신청](github-account-request.md) — VNTG GitHub 조직에 본인이나 외부 사람(협력사 인력 등)의 계정을 넣어 달라고 할 때 먼저 읽는다. 신청 폼 하나, 외부 사람은 소속 회사 공식 이메일로 가입한 계정만

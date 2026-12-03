@@ -8,11 +8,12 @@
 
 ## 최근 릴리즈
 
-### 2026-11-11
+### 2026-12-03
 
 | 플러그인 | 버전 | 주요 변경사항 | 사용자 조치 |
 |---|---|---|---|
-| [`terroir-context`](plugins/terroir-context/CHANGELOG.md) | `1.2.4` | 내가 만든 애플리케이션과 커뮤니티 마켓 플러그인의 번호를 올릴 때 읽는 「버전 관리」를 목차에 넣었습니다 | 플러그인 업데이트 후 새 세션 |
+| [`terroir-context`](plugins/terroir-context/CHANGELOG.md) | `1.2.5` | 본인이나 외부 사람(협력사 인력 등)의 GitHub 계정을 신청할 때 읽는 「GitHub 계정 신청」을 목차에 넣었습니다 | 플러그인 업데이트 후 새 세션 |
+| [`terroir-onboarding`](plugins/terroir-onboarding/CHANGELOG.md) | `1.7.3` | GitHub 조직 접근 요청 안내가 「GitHub 계정 신청」 문서를 따릅니다 | 플러그인 업데이트 후 새 세션 |
 
 이 표는 최신 릴리즈만 보여준다. 이전 버전의 변경사항은 플러그인별 변경 이력에서 확인한다.
 
