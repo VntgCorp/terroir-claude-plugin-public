@@ -8,12 +8,11 @@
 
 ## 최근 릴리즈
 
-### 2026-12-03
+### 2026-12-16
 
 | 플러그인 | 버전 | 주요 변경사항 | 사용자 조치 |
 |---|---|---|---|
-| [`terroir-context`](plugins/terroir-context/CHANGELOG.md) | `1.2.5` | 본인이나 외부 사람(협력사 인력 등)의 GitHub 계정을 신청할 때 읽는 「GitHub 계정 신청」을 목차에 넣었습니다 | 플러그인 업데이트 후 새 세션 |
-| [`terroir-onboarding`](plugins/terroir-onboarding/CHANGELOG.md) | `1.7.3` | GitHub 조직 접근 요청 안내가 「GitHub 계정 신청」 문서를 따릅니다 | 플러그인 업데이트 후 새 세션 |
+| [`terroir-context`](plugins/terroir-context/CHANGELOG.md) | `1.2.6` | 회사 정보를 개인 레포가 아닌 `VntgCorp` 조직 레포에 두라고 안내하는 「회사 정보를 두는 곳」을 목차에 넣었습니다. 조직 멤버가 아닌 사람을 레포에 직접 초대해 달라고 하면 신청 폼을 안내합니다 | 플러그인 업데이트 후 새 세션 |
 
 이 표는 최신 릴리즈만 보여준다. 이전 버전의 변경사항은 플러그인별 변경 이력에서 확인한다.
 
