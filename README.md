@@ -8,12 +8,11 @@
 
 ## 최근 릴리즈
 
-### 2026-12-03
+### 2026-12-18
 
 | 플러그인 | 버전 | 주요 변경사항 | 사용자 조치 |
 |---|---|---|---|
-| [`terroir-context`](plugins/terroir-context/CHANGELOG.md) | `1.2.5` | 본인이나 외부 사람(협력사 인력 등)의 GitHub 계정을 신청할 때 읽는 「GitHub 계정 신청」을 목차에 넣었습니다 | 플러그인 업데이트 후 새 세션 |
-| [`terroir-onboarding`](plugins/terroir-onboarding/CHANGELOG.md) | `1.7.3` | GitHub 조직 접근 요청 안내가 「GitHub 계정 신청」 문서를 따릅니다 | 플러그인 업데이트 후 새 세션 |
+| [`terroir-feedback`](plugins/terroir-feedback/CHANGELOG.md) | `1.1.0` | 피드백을 Google Chat 채널 대신 떼루아 포털 문의로 남긴다. 종류를 포털 문의하기와 같은 질문·오류·기능으로 맞췄다 | 포털 MCP 연결 후 새 세션 |
 
 이 표는 최신 릴리즈만 보여준다. 이전 버전의 변경사항은 플러그인별 변경 이력에서 확인한다.
 
@@ -60,7 +59,7 @@ claude plugin update terroir-onboarding@terroir-claude-plugin-public
 | [`terroir-onboarding`](plugins/terroir-onboarding) | Terroir 온보딩 진입점. 처음 시작하는 사람을 위한 안내와, 등록한 프로젝트·채널·동료를 새 세션의 Claude 가 먼저 알게 하는 업무 지도(work-map) |
 | [`terroir-harness-mesh`](plugins/terroir-harness-mesh) | 평문 마크다운 지식 베이스 — save/ingest/query/lint 로 자료를 위키로 컴파일하고 근거 기반 질의 |
 | [`terroir-statusline`](plugins/terroir-statusline) | Claude 사용량 표시 — Claude Code 입력창 아래(데스크톱 애플리케이션은 입력창 위)에 5시간·주간 한도 중 남은 비율, 컨텍스트 사용률, 모델, git 브랜치를 표시 (Claude Code mod) |
-| [`terroir-feedback`](plugins/terroir-feedback) | 피드백 보내기 — 떼루아 사용 중 겪은 에러·오동작·기능 요청·권한 요청을 미리보기 승인 후 플랫폼 개발팀 채널로 전송 |
+| [`terroir-feedback`](plugins/terroir-feedback) | 피드백 보내기 — 떼루아 사용 중 겪은 질문·에러·오동작·기능 요청을 미리보기 승인 후 떼루아 포털 문의로 남김 |
 | [`terroir-context`](plugins/terroir-context) | 전 직원 공통 컨텍스트 — 직군과 상관없이 모두에게 필요한 사내 안내의 목차를 세션 시작 시 Claude 에 올리고, 관련 질문이 오면 원문을 읽어 답하게 함 |
 
 ### 검증 채널
