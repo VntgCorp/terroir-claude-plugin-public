@@ -8,11 +8,12 @@
 
 ## 최근 릴리즈
 
-### 2026-12-18
+### 2026-12-21
 
 | 플러그인 | 버전 | 주요 변경사항 | 사용자 조치 |
 |---|---|---|---|
 | [`terroir-feedback`](plugins/terroir-feedback/CHANGELOG.md) | `1.1.0` | 피드백을 Google Chat 채널 대신 떼루아 포털 문의로 남긴다. 종류를 포털 문의하기와 같은 질문·오류·기능으로 맞췄다 | 포털 MCP 연결 후 새 세션 |
+| [`terroir-onboarding`](plugins/terroir-onboarding/CHANGELOG.md) | `1.8.0` | 포털 MCP 연결을 온보딩 공용 단계로 — 직무와 무관하게 전원이 연결한다 | 포털 MCP 연결·다시 켜기 후 새 세션 |
 
 이 표는 최신 릴리즈만 보여준다. 이전 버전의 변경사항은 플러그인별 변경 이력에서 확인한다.
 
