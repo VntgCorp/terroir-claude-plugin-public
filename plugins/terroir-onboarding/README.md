@@ -55,6 +55,14 @@
 - **이미 온보딩을 마친 사람:** 세션 시작 훅이 설치 여부를 보고, 없으면 첫 응답 끝에 설치를 묻는다(설치하기 · 다음에 설치). 설치할 때까지 세션마다 한 번 묻는다.
 - **직접 설치:** `claude plugin install terroir-context@terroir-claude-plugin-public --scope user`
 
+## 포털 MCP 연결
+
+떼루아 포털 MCP(`terroir-portal-prod`)를 연결할지 온보딩에서 **전원에게** 한 번 묻는다. 피드백(「피드백 보내기」)을 포털 문의로 남기고, 새 프로젝트 생성·배포 설정 때 Claude 가 포털 카탈로그·템플릿을 대신 조회하는 연결이다. 주소·등록 명령의 정본은 [`docs/portal-mcp.md`](docs/portal-mcp.md).
+
+- **등록은 Claude Code 를 다시 켜야 반영된다.** 온보딩은 상태만 알리고, 다시 켜라는 안내는 종료 출력이 한 번만 낸다.
+- **첫 사용 시 `/mcp` 에서 회사 계정으로 인증**한다.
+- 연결은 온보딩이 소유한다 — 다른 플러그인(피드백 등)은 연결 여부만 보고 안 됐으면 온보딩으로 넘긴다.
+
 ## 온보딩 플로우
 
 스킬 간 분기 수준의 전체 흐름이다. 각 스킬의 내부 절차는 해당 SKILL.md가 유일한 진실이다.
@@ -62,7 +70,7 @@
 `onboarding`의 공통 종료 출력이다. 조직 접근 승인이 필요한 경로는 종료 출력 없이 대기 상태로
 멈췄다가, 승인 후 재개 문구를 받아 `github-connect`로 이어진다.
 
-종료 출력은 두 블록의 조합이다 — 시작 안내(세션에 로드된 스타트 포인트 `terroir-*-guide:*` 스킬 나열, 없으면 설치 여부와 소프트웨어 개발 여부에 따라 자리를 비우거나 안내 한 줄로 대체) + 커넥터 상태별 "할 수 있는 일"(연결/미연결 런타임 확인). 스타트 포인트가 설치된 경로에서는 여기에 마무리 두 줄(`/reload-plugins` 안내 + 리로드 뒤 물어볼 문장)이 따라붙고, 그 세션에서 포털·크롬·Claude Design 연결을 등록했으면 다시 켜야 붙는다는 줄이 사이에 하나 더 들어간다. 스타트 포인트는 private 플러그인이 제공하므로, 추가돼도 이 플러그인의 문서는 바뀌지 않는다. 시작 단계(프로젝트 시작·개발 진행 안내)는 온보딩 범위 밖이다.
+종료 출력은 두 블록의 조합이다 — 시작 안내(세션에 로드된 스타트 포인트 `terroir-*-guide:*` 스킬 나열, 없으면 설치 여부와 소프트웨어 개발 여부에 따라 자리를 비우거나 안내 한 줄로 대체) + 커넥터 상태별 "할 수 있는 일"(연결/미연결 런타임 확인). 스타트 포인트가 설치된 경로에서는 여기에 마무리 두 줄(`/reload-plugins` 안내 + 리로드 뒤 물어볼 문장)이 따라붙는다. 그 세션에서 포털 MCP(전원 대상)·크롬·Claude Design 연결을 등록했으면 다시 켜야 붙는다는 줄이 하나 더 들어간다 — 포털 MCP 는 「일반」도 연결할 수 있어 이 줄은 설치 분기와 무관하게 붙는다. 스타트 포인트는 private 플러그인이 제공하므로, 추가돼도 이 플러그인의 문서는 바뀌지 않는다. 시작 단계(프로젝트 시작·개발 진행 안내)는 온보딩 범위 밖이다.
 
 ```mermaid
 flowchart TD
@@ -80,6 +88,8 @@ flowchart TD
     QS{"Claude 사용량 표시를<br/>설치할까요?<br/>(설치됐거나 버전이 낮으면 묻지 않음)"}
     STL["terroir-statusline 플러그인 설치<br/>예전 statusLine 정리 여부 질문"]
     CTX["terroir-context 플러그인 설치<br/>(묻지 않음 · 설치됐으면 건너뜀)"]
+    QP{"포털 MCP 를<br/>연결할까요?<br/>(전원 · 이미 연결됐으면 묻지 않음)"}
+    PORTAL["포털 MCP 연결<br/>claude mcp add terroir-portal-prod<br/>(재시작은 종료 출력이 안내)"]
     BR{"소프트웨어 개발 여부로 분기<br/>(다시 묻지 않음)"}
     Q3{"GitHub 계정 보유?"}
 
@@ -106,7 +116,10 @@ flowchart TD
     QS -->|설치하기| STL
     QS -->|건너뛰기| CTX
     STL --> CTX
-    CTX --> BR
+    CTX --> QP
+    QP -->|연결하기| PORTAL
+    QP -->|건너뛰기| BR
+    PORTAL --> BR
 
     BR -->|소프트웨어 개발| Q3
     BR -->|일반| END
@@ -126,8 +139,8 @@ flowchart TD
     classDef term fill:#dcfce7,stroke:#16a34a,color:#0a2612
     classDef branch fill:#fef3c7,stroke:#d97706,color:#3a2a05,stroke-dasharray:5 4
     classDef ext fill:#f3f4f6,stroke:#6b7280,color:#1f2937,stroke-dasharray:5 4
-    class HELLO,AUTO,INTRO,PROF,ENV,MAP,STL,CTX,GH,OA skill
-    class Q1,Q2,QM,QS,Q3 gate
+    class HELLO,AUTO,INTRO,PROF,ENV,MAP,STL,CTX,PORTAL,GH,OA skill
+    class Q1,Q2,QM,QS,QP,Q3 gate
     class BR branch
     class START,END,WAIT term
     class SP,CM ext
