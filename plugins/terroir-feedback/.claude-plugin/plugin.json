@@ -1,7 +1,7 @@
 {
   "name": "terroir-feedback",
-  "version": "1.0.2",
-  "description": "Terroir 피드백 보내기 — 사용 중 겪은 에러·오동작·기능 요청·권한 요청을 Claude Code 안에서 바로 플랫폼 개발팀 채널로 보낸다",
+  "version": "1.1.0",
+  "description": "Terroir 피드백 보내기 — 사용 중 겪은 질문·에러·오동작·기능 요청을 Claude Code 안에서 바로 떼루아 포털 문의로 남긴다",
   "author": {
     "name": "VntgCorp R&D"
   },
