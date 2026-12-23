@@ -24,9 +24,9 @@
 
 ## 3. Claude Code 에서 남기려면
 
-Claude Code 에서 남긴 피드백 · 문의 · 자원 요청은 떼루아 포털 MCP(`terroir-portal-prod`)를 거쳐 포털에 들어갑니다. 연결은 [포털 MCP 연결](../../terroir-onboarding/docs/portal-mcp.md) 절차를 한 번 따르고, Claude Code 를 다시 시작한 뒤 `/mcp` 에서 회사 계정으로 인증합니다.
+Claude Code 에서 남긴 피드백 · 문의 · 자원 요청은 떼루아 포털 MCP(`terroir-portal-prod`)를 거쳐 포털에 들어갑니다. 연결은 [포털 MCP 연결](https://github.com/VntgCorp/terroir-claude-plugin-public/blob/main/plugins/terroir-onboarding/docs/portal-mcp.md) 절차를 한 번 따르고, Claude Code 를 다시 시작한 뒤 `/mcp` 에서 회사 계정으로 인증합니다.
 
-terroir-feedback 플러그인은 1.1.0 부터 「피드백 보내기」를 포털 문의로 남깁니다. 그 전 버전을 쓰고 있다면 업데이트합니다.
+terroir-feedback 플러그인은 1.1.0 부터 「피드백 보내기」를 포털 문의로 남깁니다. 설치돼 있지 않으면 `claude plugin install terroir-feedback@terroir-claude-plugin-public --scope user` 로 설치하고 그 전 버전을 쓰고 있다면 업데이트합니다.
 
 ## 4. 포털을 쓸 수 없을 때
 
