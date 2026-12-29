@@ -56,9 +56,9 @@ argument-hint: "[한 줄 설명 (생략 가능)]"
 
 종류가 `오류` 일 때만 한다. 다른 종류는 4 로 넘어간다. 플랫폼 장애 중에 같은 문의가 여러 건 들어오는 것을 줄이려는 확인이다. 보내는 것을 막지 않는다.
 
-플랫폼 상태 페이지를 조회한다. 로그인 없이 열리는 공개 주소다.
+플랫폼 상태 페이지를 조회한다. 로그인은 필요 없고 사무실 네트워크나 VPN 에서만 연결된다.
 
-        curl -s -m 5 https://terroir-status-page.terroir.vntgcorp.com/api/v1/config
+        curl -s -m 5 https://terroir-status-page-internal.terroir.vntgcorp.com/api/v1/config
 
 응답의 `announcements` 중 `archived` 가 `true` 가 아닌 항목이 진행 중 공지다. 내용은 `message` 에 있다.
 
